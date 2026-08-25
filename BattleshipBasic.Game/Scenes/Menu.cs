@@ -63,22 +63,27 @@ public class Menu(string? errorMessage = null) : Scene
 		{
 			orientation = Orientation.Horizontal,
 			pivotAndAnchors = new Vector2(0.5F, 0),
-			spacing = 10
+			spacing = 5
 		};
 		buttons.AddChild(new Button("Héberger", () => Stage.Load(new Lobby(true))));
 		buttons.AddChild(new Button("Rejoindre", OnJoinClick));
 		buttons.AddChild(new Button("Quitter", () => { }));
 		canvas.root.AddChild(buttons);
 		
+		var cornerLayout = new Layout
+		{
+			pivotAndAnchors = Vector2.right,
+			spacing = 5
+		};
 		var nameInput = new TextInput
 		{
 			placeholder = "Pseudo",
 			value = Client.username,
-			pivotAndAnchors = Vector2.zero,
-			position = new Vector2(20),
 		};
 		nameInput.onValueChanged += name => Client.username = name;
-		canvas.root.AddChild(nameInput);
+		cornerLayout.AddChild(nameInput);
+		cornerLayout.AddChild(new Button("Options", () => Log.Verbose("Hello")));
+		canvas.root.AddChild(cornerLayout);
 		
 		if (errorMessage != null)
 			SetErrorMessage(errorMessage);

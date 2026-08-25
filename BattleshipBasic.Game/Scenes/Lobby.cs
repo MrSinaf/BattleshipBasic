@@ -1,7 +1,6 @@
 ﻿using BattleshipBasic.Core;
 using BattleshipBasic.Shared;
 using BattleshipBasic.UI;
-using Microsoft.AspNetCore.SignalR.Client;
 using Ratelite;
 using Ratelite.UI;
 using Ratelite.UI.Widgets;
@@ -61,10 +60,16 @@ public class Lobby(bool hosting) : Scene
 			playerB.username = Client.username;
 		}
 		canvas.root.AddChild(layout);
-		canvas.root.AddChild(new Button("Démarrer", () => { })
+		var buttons = new Layout
 		{
-			pivotAndAnchors = new Vector2(0.5F, 0.25F)
-		});
+			pivotAndAnchors = new Vector2(0.5F, 0),
+			position = new Vector2(0, 10),
+			spacing = 5,
+			orientation = Orientation.Horizontal
+		};
+		buttons.AddChild(new Button("Annuler", () => Stage.Load(new Menu())));
+		buttons.AddChild(new Button(hosting ? "Démarrer" : "Prêt", () => { }));
+		canvas.root.AddChild(buttons);
 	}
 	
 	public override async Task Load()
