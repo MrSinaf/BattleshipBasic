@@ -33,7 +33,7 @@ public class Game : Scene
 		
 		world.AddObject(map = new Map(new Vector2Int(50)));
 		world.camera.zoom = 1;
-		world.camera.position = new Vector2(0, 50);
+		map.position = new Vector2(0, -12.5F * 16);
 		
 		components.AddComponent<CameraMovements>();
 	}
@@ -41,7 +41,9 @@ public class Game : Scene
 	public override void Update()
 	{
 		var cursor = world.camera.ScreenToWorldPosition(R.game.window.cursorPosition);
-		label.text = $"CURSOR : {cursor}\nCELL : {map.GetCellPosition(cursor)}";
+		label.text = $"CURSOR : {cursor}\n" +
+					 $"CELL : {map.GetCellPosition(cursor)}\n" +
+					 $"Cam : {world.camera.zoomScaled}";
 	}
 	
 	private void OnMouseButton(MouseButton button)

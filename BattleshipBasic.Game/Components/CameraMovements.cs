@@ -53,10 +53,7 @@ public class CameraMovements : IComponent
 	public Camera? camera { get; private set; }
 	private Canvas? canvas;
 	
-	private void OnCursorMoved(Vector2 delta)
-	{
-		camera.position = (camera.position - delta / camera.zoom).ToVector2Int();
-	}
+	private void OnCursorMoved(Vector2 delta) => camera.position -= delta / camera.zoomScaled;
 	
 	private void OnMouseButtonReleased(MouseButton button)
 	{

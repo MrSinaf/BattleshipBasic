@@ -15,8 +15,12 @@ internal abstract class Program
 		
 		var game = R.CreateGame("Battleship Basic")
 					.AddModules(typeof(UIModule), typeof(GOModule))
-					.LoadingAssets(Loading)
-					.SetStartingScene<Splash>();
+					.LoadingAssets(Loading);
+		#if DEBUG
+		game.SetStartingScene<Game>();
+		#elif RELEASE
+		game.SetStartingScene<Splash>();
+		#endif
 		SetupPrefabs();
 		game.Run();
 	}
